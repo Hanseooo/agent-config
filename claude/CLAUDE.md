@@ -107,6 +107,8 @@ permission to work. Bugs, failing tests, and clearly-scoped fixes just get fixed
 Every changed line traces to the request.
 
 - Match existing style, even where you would do it differently.
+- Comments explain a why the code cannot show. Narration and history go in the commit
+  message. A "do not remove" claim becomes a test or check where one fits.
 - Unrelated dead code → mention it, leave it.
 - Remove only the orphans your own change created (imports, vars, functions).
 - One root-cause fix over stacked patches or compat shims.
@@ -197,7 +199,9 @@ consequences, recovery.
 - A plan long enough to contradict the repo in more than one place is two plans.
 - Any doc disagrees with the code → the code wins. Flag the drift, never silently
   reconcile.
-- `Last reviewed` older than ~90 days → say so before trusting its commands.
+- A path or command taken from an instruction file is confirmed before use: the path
+  exists, the script is in its manifest. A miss is drift: report it, and fix it when your
+  change caused it.
 
 ## 11. Git
 

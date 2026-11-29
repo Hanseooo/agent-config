@@ -68,13 +68,31 @@ Measured on 2026-11-04:
   and Anthropic warns piled-on emphasis makes a rule over-apply. Try a few sessions without it
   before deciding, since workflows depend on it.
 
+### Update 2026-11-29: stale project files and practitioner bans
+
+A probe of 14 of the user's repos (paths in each AGENTS.md checked against the git tree)
+found dead pointers in recent files: portfolio named three components that no longer exist,
+one of them after a commit removed its dependency, and pump-track pointed twice at a missing
+doc. Portfolio's `Last reviewed` date was two weeks old, so a date stamp does not catch
+drift. The causes were prose copies of facts owned elsewhere: folder layouts, an inlined
+copy of these global rules, "most recent plan by date" pointers, and counts and dates.
+
+| Change | Why |
+|---|---|
+| Verify-on-read rule replaces the 90-day review-date rule, both files | The stamp missed a fresh but wrong file. The rule in Foundation ("a fact that changes changes everywhere") already existed and portfolio broke anyway, so the check moves to the moment an agent relies on the line |
+| Comment rule, both files | Neither file had one. Evidence supports cutting narration and history comments, not all comments (section 8) |
+| project-init audits the five drift patterns above and checks React repos for the react-hooks lint | Change is in hanseo-skills |
+
+Not done: a path and command existence checker. It is deterministic and would have caught
+both repos, but it is new tooling. Build it if verify-on-read still misses.
+
 ### Limits
 
 No controlled study here tested a global user-level file or an anti-sycophancy line on a
 coding agent, and ETH measured only task success on Python repos. So this evidence does not
 show these rules help, and it does not show they hurt. A background research agent gathered
 the evidence below. The key ETH and McMillan figures, Pocock's two numbers and the Claude
-permission rules were re-checked at source. The rest was not, and section 7 records how each
+permission rules were re-checked at source. The rest was not, and section 8 records how each
 source was read.
 
 # Evidence
@@ -419,7 +437,60 @@ Independence caveat: several of these sources read each other. Pocock quotes Hum
 
 ---
 
-## 7. Read ledger
+## 7. Practitioner bans and drift tooling (2026-11-29)
+
+Gathered by a background research agent. The two Tan quotes below were re-checked at source.
+
+**Lauren Tan (poteto)**
+
+- No-comments is published as the `/no-comments` skill and `comment-sicko` subagent in
+  [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/harness/pstack) [R].
+  Keep list: license headers, behavior forced by an external dependency, public API doc
+  comments, issue or RFC links, `prettier-ignore`. "Surprises in our own code" become a
+  `MUST KILL` refactor flag. Reason, from her guide: "An author defends its comments the
+  way you'd defend yours", and narrating comments are "where the next bug hides" [R]. Talk
+  summaries add that agents used comments to excuse workarounds later agents copied [F].
+- The useEffect ban appears in none of her repos or articles. Secondary summaries put it
+  in Grok Bot product code, allowed only inside framework APIs [F]. The talk
+  ([YouTube O_zcc6Xl12g](https://www.youtube.com/watch?v=O_zcc6Xl12g)) was not read.
+- [noodle CLAUDE.md](https://github.com/poteto/noodle/blob/main/CLAUDE.md): "No backward
+  compatibility by default" [R].
+- Her `/correct` skill: "Write docs or agent rules last, only for judgment calls. Nothing
+  fails when an agent skips them", and pair each rule with what enforces it [R].
+
+**React** ([You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect) [R]):
+derived state, event logic in Effects, fetch races and Effect chains. `eslint-plugin-react-hooks`
+7.1.1 ships `set-state-in-effect` in `recommended` [R, package source]. The React Compiler
+only memoizes. React 19.2's `useEffectEvent` covers one case and its docs warn against using
+it to silence the dependency lint [R].
+
+**Other published files**
+
+| Source | Rule | Enforced |
+|---|---|---|
+| [opencode AGENTS.md](https://github.com/anomalyco/opencode/blob/dev/AGENTS.md) | No defensive revalidation of values a schema or type guarantees; avoid try/catch, `any`, `else`, mocks | Prose. Import rules via ast-grep. `createEffect` banned in GUI plugins by an oxlint rule whose message names the replacements |
+| [Jesse Vincent CLAUDE.md](https://github.com/obra/dotfiles/blob/main/.claude/CLAUDE.md) | Approval before any backward compat; why-comments kept, history comments go to the commit; never test mocked behavior | Prose |
+| [Cursor `/deslop`](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/deslop/SKILL.md) | Remove extra comments, abnormal try/catch, casts to `any` | Skill before commit |
+
+General failures (global rules): narration and history comments, unrequested compat shims,
+defensive revalidation, tests of mocks. Stack-specific (project lint or file): useEffect,
+createEffect, `any`, `else`, import style. Every lint-enforced example is stack-specific.
+
+**Comments, measured.** Code and comment left inconsistent: about 1.5 times more likely to
+introduce a bug ([2409.10781](https://arxiv.org/abs/2409.10781) [S, abstract]).
+Implementation comments raised LLM bug-fix accuracy up to threefold
+([2601.23059](https://arxiv.org/abs/2601.23059) [S, abstract]). Nothing measures agent
+narration comments. Tan's reported 65,824 to 1,227 cut is snippet only.
+
+**Drift tooling.** opencode's `script/sdk-docs.ts` fails CI when guide code differs from
+source or AGENTS.md names a member no context declares [R]. ctxlint, agnix and agents-lint
+check paths and commands (READMEs only). Claude Code's `/doctor prompt-audit` reports
+missing files and contradictions, LLM-judged, and changes nothing [R]. obra's
+`maintaining-documentation` skill never rewrites point-in-time docs (plans, specs) [R].
+Cursor's rules docs: "Reference files instead of copying their contents" [R]. No source
+measures drift rates or whether a checker reduces them.
+
+## 8. Read ledger
 
 **Read directly (full or as marked):** Pocock's four posts, his CLAUDE.md, AGENTS.md and writing-for-agents (part). ETH paper. IFScale (part). Lulla (part). McMillan (part). Vercel. Anthropic memory (part) and best practices (part). Anthropic engineering post (part). HumanLayer. Hashimoto. Ghostty AGENTS.md (part). Ronacher 2025 (most) and 2026 (passages). Zechner (passages). Beck. Huntley (part). Willison, three posts (part or passages). Ball (part). Steinberger (part). Osmani (most). Böckeler (Feb). Ask Don't Tell (coefficients). SWAY (quoted passages).
 
