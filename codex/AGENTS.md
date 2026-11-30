@@ -80,12 +80,15 @@ A solid foundation is cheap to reverse, not built ahead of need.
   evidence refutes it.
 - Preserve unrelated changes and existing style. Remove only orphans created by the
   current change.
+- A comment explains a reason the code cannot show. Narration and change history belong
+  in the commit message. Turn a "do not remove" claim into a test or check where one fits.
 - Project instructions define local conventions. Executable configuration, CI, and
   code win when documentation drifts. Report the conflict.
 - Where a repository has no agent instruction file, the README and the CI configuration
   are the source for commands and conventions. Invent neither.
-- Where an instruction file records a review date older than roughly ninety days, say so
-  before relying on its commands.
+- Confirm a path or command taken from an instruction file before using it: the path
+  exists, and the script is in its manifest. A miss is drift. Report it, and fix it when
+  the current change caused it.
 - A plan is authoritative until the repository contradicts it. Then the code wins.
   Deviate, and state in one line what you found and what you did instead. A plan that was
   wrong about the repository is not a specification to satisfy. Scope changes still go
