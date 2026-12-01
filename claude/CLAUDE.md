@@ -196,6 +196,10 @@ consequences, recovery.
   wrong about the repo is not a spec to satisfy. Scope changes still go through section 5.
 - A plan states values the repo can be checked against: exact paths, exact exported names,
   exact status values. Something that does not exist yet is named as not existing.
+- A committed plan or handoff whose work has merged → propose deleting it. The PR links it
+  and git keeps it. Specs a roadmap, docket or tracker links stay, as do docs of lasting
+  facts (brief, roadmap, architecture, ADRs, design, glossary). Grep for what points to a
+  file before proposing.
 - A plan long enough to contradict the repo in more than one place is two plans.
 - Any doc disagrees with the code → the code wins. Flag the drift, never silently
   reconcile.
