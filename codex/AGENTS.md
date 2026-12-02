@@ -6,6 +6,10 @@
 - Planning may be detailed. Execution stays minimum sufficient. Every added file,
   abstraction, dependency, and test must trace to an acceptance criterion.
 - Keep plans in the conversation or plan tool unless the user requests a durable file.
+- When a committed plan or handoff file's work has already merged, propose deleting it; the
+  PR links it and git keeps it. Keep any specification a roadmap, docket, or tracker links,
+  and documents of lasting facts such as the brief, roadmap, architecture, ADRs, design, and
+  glossary. Search for references to a file before proposing.
 - Work single-threaded unless the user requests delegation or independent workstreams
   materially reduce elapsed time.
 - Proceed with clear, reversible, in-scope work. Ask before adding a dependency,

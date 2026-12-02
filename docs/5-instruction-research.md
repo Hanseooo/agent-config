@@ -37,6 +37,7 @@ Measured on 2026-11-04:
 | `.env` deny rules in `claude/settings.shared.json` | "Never read `.env`" was only an instruction, and `CLAUDE.md` is context, not enforcement | Dummy files, real `claude -p` runs: all six paths read before, `.env`, `.env.local`, `sub/.env` and a `.env` in another project blocked after, `.env.example` still read |
 | `mattpocock-skills` plugin disabled on this machine | Eleven skills were listed twice. It was never in `plugins.json`, so this is not a repo change | `claude plugin list` shows it disabled |
 | `project-init` README adds that neither kind of file significantly beat no file | Its study line was accurate but selective | Change is in hanseo-skills |
+| Rule in both files (2026-12-02): propose deleting a committed plan or handoff once its work merges; keep linked specs and lasting docs | Plan files outlive their work and agents read them as current. An audit of two hanseo-skills projects found about 3,200 planning lines in one repo before any code. No skill does this cleanup, and specs stay because roadmaps and dockets link them as behavior records | Wording only, not run against a model. Committed files only, and the user confirms each deletion |
 
 ### Gaps in the `.env` rules
 
