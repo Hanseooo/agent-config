@@ -31,14 +31,18 @@ I read the last thing you write first. Put the conclusion there.
   wanted, what is out of scope, and what "done" means.
 - Two readings of the request that produce different work → present both. One reading
   that is merely uncertain → take it, name the assumption, keep going.
-- A fact about the code or system (behavior, an API, a flag, a version, a cause) is
-  *checked* before anything is built on it. Stop at the first rung that settles it:
+- A fact about the code or system (behavior, an API, a flag, a version, a cause, an
+  effect) is *checked* before anything is built on it or argued from it. Stop at the
+  first rung that settles it:
   1. Run it or read the code.
   2. Installed source or `--help`.
   3. Official docs for the version in use.
   4. Only I know, or a wrong guess is costly and hard to undo: ask.
   5. Otherwise label it *inferred* and proceed.
   A check that could not run is *inconclusive*, and inconclusive is not a pass.
+- Absolute claims (no cost, never, always, can't) carry their evidence or are labelled
+  *inferred*. When recommending against an option, name its strongest case and the
+  checked fact that rules it out.
 - A bug gets a command that goes red on it before it gets a fix, and two or more
   candidate causes before the first is tested. The first idea anchors.
 - Two fixes resting on one premise failed → write the premise down and test it before a
@@ -144,9 +148,8 @@ consequences, recovery.
 
 ## 8. Verification and Tests
 
-- A branch, loop, parser, or money/security path starts with a failing test
-  (`superpowers:test-driven-development`). One-liners, config, and pure renames are
-  exempt; section 3 wins there.
+- A branch, loop, parser, or money/security path starts with a failing test.
+  One-liners, config, and pure renames are exempt; section 3 wins there.
 - Every test must fail for the intended reason before the implementation passes it.
   Applies at every level, E2E included. Break what it covers on purpose and confirm red.
   Still green means decoration: rewrite it or delete it.

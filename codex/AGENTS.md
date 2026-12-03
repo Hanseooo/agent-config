@@ -69,14 +69,18 @@ A solid foundation is cheap to reverse, not built ahead of need.
 
 - Read the requirement and trace the affected code path before editing.
 - Search the whole repository before calling code unused, dead, or deprecated.
-- A fact about the code or system, such as behavior, an API, a flag, a version, or a
-  cause, is checked before anything is built on it. Stop at the first rung that settles it:
+- A fact about the code or system, such as behavior, an API, a flag, a version, a cause,
+  or an effect, is checked before anything is built on it or argued from it. Stop at the
+  first rung that settles it:
   1. Run it or read the code.
   2. Installed source or `--help`.
   3. Official docs for the version in use.
   4. Only the user knows, or a wrong guess is costly and hard to undo: ask.
   5. Otherwise label it inferred and proceed.
   A check that could not run is inconclusive, and inconclusive is not a pass.
+- Absolute claims (no cost, never, always, can't) carry their evidence or are labelled
+  inferred. When recommending against an option, name its strongest case and the
+  checked fact that rules it out.
 - A bug gets a command that goes red on it before it gets a fix, and two or more
   candidate causes before the first is tested. The first idea anchors.
 - After two failed fixes resting on one premise, write the premise down and test it
